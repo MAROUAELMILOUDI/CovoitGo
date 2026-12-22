@@ -119,3 +119,16 @@ DESCRIBE reviews;
 ALTER TABLE reviews
 MODIFY id INT NOT NULL AUTO_INCREMENT,
 ADD PRIMARY KEY (id);
+
+SELECT * FROM reservations;
+SELECT * FROM trips;
+SELECT * FROM reviews;
+SELECT * FROM users;
+
+--réaliser des requêtes CRUD(update et delete)
+USE covoitgo_db;
+UPDATE reservations
+SET status = 'confirmée'
+WHERE id = 3;
+
+DELETE FROM reservations WHERE id = 60;
