@@ -207,3 +207,18 @@ SELECT u.name, u.phone, r.seats
 FROM reservations r
 INNER JOIN users u ON u.id = r.user_id
 WHERE r.trip_id = 1;
+
+--j'vais afficher tout les utilisateurs avec leur trajets.
+USE covoitgo_db;
+SELECT users.name, trips.departure_city, trips.arrival_city
+FROM users
+LEFT JOIN trips
+ON users.id = trips.driver_id;
+
+--j'vais afficher les reservations qui n'ont pas un review.
+USE covoitgo_db;
+SELECT reservations.id, reviews.comment 
+FROM reservations
+LEFT JOIN reviews
+ON reservations.id = reviews.reservation_id
+ORDER BY reservations.id ASC;
