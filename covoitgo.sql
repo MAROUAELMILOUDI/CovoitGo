@@ -120,15 +120,90 @@ ALTER TABLE reviews
 MODIFY id INT NOT NULL AUTO_INCREMENT,
 ADD PRIMARY KEY (id);
 
+--réaliser des requêtes CRUD(affichage, update et delete)
+USE covoitgo_db;
 SELECT * FROM reservations;
 SELECT * FROM trips;
 SELECT * FROM reviews;
 SELECT * FROM users;
-
---réaliser des requêtes CRUD(update et delete)
-USE covoitgo_db;
 UPDATE reservations
 SET status = 'confirmée'
 WHERE id = 3;
 
 DELETE FROM reservations WHERE id = 60;
+
+--counting all the trips.
+SELECT COUNT(*) AS the_total_number_of_trips FROM trips;
+
+--counting the total price o all the trips.
+SELECT SUM(seats)
+FROM reservations
+WHERE status = 'confirmée';
+
+--je vais afficher les trajets avec le nom de chauffeur.
+USE covoitgo_db;
+DESCRIBE users;
+ALTER TABLE users
+DROP role;
+ALTER TABLE users
+ADD role ENUM('visiteur','passager', 'conducteur') NOT NULL DEFAULT 'visiteur';
+
+--update bach man3awadch insertion.
+UPDATE users SET role = 'conducteur'
+WHERE email 
+IN('maroua@gmail.com', 'youssef@gmail.com', 'omar@gmail.com', 'hamza@gmail.com', 'mehdi@gmail.com', 'bilal@gmail.com');
+
+UPDATE users SET role = 'passager'
+WHERE email 
+IN('salma@gmail.com', 'aya@gmail.com', 'sara@gmail.com', 'imane@gmail.com', 'anas@gmail.com', 'kawtar@gmail.com');
+
+UPDATE trips
+SET driver_id = 6
+WHERE id = 6;
+UPDATE trips
+SET driver_id = 2
+WHERE id = 7;
+UPDATE trips
+SET driver_id = 4
+WHERE id = 9;
+UPDATE trips
+SET driver_id = 8
+WHERE id = 10;
+UPDATE trips
+SET driver_id = 2
+WHERE id = 11;
+
+SELECT users.name, trips.id
+FROM users
+INNER JOIN trips
+ON users.id = trips.driver_id AND users.role = 'conducteur';
+
+--j'vais afficher les passagers d'un seul trajet.
+USE covoitgo_db;
+TRUNCATE TABLE reservations;
+INSERT INTO reservations (user_id, trip_id, seats, status)
+VALUES
+(3, 1, 1, 'confirmée'),
+(4, 1, 2, 'confirmée'),
+(5, 1, 3, 'en_attente'),
+(1, 2, 1, 'confirmée'),
+(3, 3, 1, 'confirmée'),
+(5, 3, 2, 'en_attente'),
+(7, 4, 1, 'refusée'),
+(9, 4, 2, 'confirmée'),
+(2, 5, 1, 'confirmée'),
+(3, 5, 2, 'annulée'),
+(4, 6, 1, 'confirmée'),
+(6, 6, 2, 'terminée'),
+(8, 7, 1, 'confirmée'),
+(9, 7, 2, 'terminée'),
+(10, 8, 1, 'confirmée'),
+(11, 8, 2, 'en_attente'),
+(12, 9, 1, 'terminée'),
+(14, 10, 1, 'confirmée'),
+(15, 11, 1, 'terminée'),
+(2, 12, 1, 'en_attente');
+SELECT u.name, u.phone, r.seats
+FROM reservations r
+INNER JOIN users u ON u.id = r.user_id
+WHERE r.trip_id = 1;
