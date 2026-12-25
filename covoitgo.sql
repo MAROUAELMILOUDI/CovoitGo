@@ -222,3 +222,11 @@ FROM reservations
 LEFT JOIN reviews
 ON reservations.id = reviews.reservation_id
 ORDER BY reservations.id ASC;
+
+USE covoitgo_db;
+
+ALTER TABLE users
+MODIFY password VARCHAR(255) NOT NULL;
+
+ALTER TABLE users
+ADD UNIQUE (email);
