@@ -1,7 +1,4 @@
-CREATE DATABASE covoitgo_db;
-SHOW DATABASES;
-
---je vais créer les quatre tables et leurs relations conformément à mon ERD.
+-- je vais créer les quatre tables et leurs relations conformément à mon ERD.
 USE covoitgo_db;
 CREATE TABLE users(
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -43,7 +40,7 @@ CREATE TABLE reviews (
 
 SHOW TABLES;
 
---je vais insérer des données de test
+-- je vais insérer des données de test
 USE covoitgo_db;
 INSERT INTO users(name, email, phone, password)
 VALUES
@@ -114,13 +111,7 @@ VALUES
 (4.50, 'Très satisfait du voyage.', 13),
 (5.00, 'Expérience parfaite, merci !', 18);
 
-DESCRIBE reviews;
-
-ALTER TABLE reviews
-MODIFY id INT NOT NULL AUTO_INCREMENT,
-ADD PRIMARY KEY (id);
-
---réaliser des requêtes CRUD(affichage, update et delete)
+-- réaliser des requêtes CRUD(affichage, update et delete)
 USE covoitgo_db;
 SELECT * FROM reservations;
 SELECT * FROM trips;
@@ -132,15 +123,15 @@ WHERE id = 3;
 
 DELETE FROM reservations WHERE id = 60;
 
---counting all the trips.
+-- counting all the trips.
 SELECT COUNT(*) AS the_total_number_of_trips FROM trips;
 
---counting the total price o all the trips.
+-- counting the total price o all the trips.
 SELECT SUM(seats)
 FROM reservations
 WHERE status = 'confirmée';
 
---je vais afficher les trajets avec le nom de chauffeur.
+-- je vais afficher les trajets avec le nom de chauffeur.
 USE covoitgo_db;
 DESCRIBE users;
 ALTER TABLE users
@@ -148,7 +139,7 @@ DROP role;
 ALTER TABLE users
 ADD role ENUM('visiteur','passager', 'conducteur') NOT NULL DEFAULT 'visiteur';
 
---update bach man3awadch insertion.
+-- update bach man3awadch insertion.
 UPDATE users SET role = 'conducteur'
 WHERE email 
 IN('maroua@gmail.com', 'youssef@gmail.com', 'omar@gmail.com', 'hamza@gmail.com', 'mehdi@gmail.com', 'bilal@gmail.com');
@@ -178,7 +169,7 @@ FROM users
 INNER JOIN trips
 ON users.id = trips.driver_id AND users.role = 'conducteur';
 
---j'vais afficher les passagers d'un seul trajet.
+-- j'vais afficher les passagers d'un seul trajet.
 USE covoitgo_db;
 TRUNCATE TABLE reservations;
 INSERT INTO reservations (user_id, trip_id, seats, status)
@@ -208,14 +199,14 @@ FROM reservations r
 INNER JOIN users u ON u.id = r.user_id
 WHERE r.trip_id = 1;
 
---j'vais afficher tout les utilisateurs avec leur trajets.
+-- j'vais afficher tout les utilisateurs avec leur trajets.
 USE covoitgo_db;
 SELECT users.name, trips.departure_city, trips.arrival_city
 FROM users
 LEFT JOIN trips
 ON users.id = trips.driver_id;
 
---j'vais afficher les reservations qui n'ont pas un review.
+-- j'vais afficher les reservations qui n'ont pas un review.
 USE covoitgo_db;
 SELECT reservations.id, reviews.comment 
 FROM reservations

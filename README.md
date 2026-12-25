@@ -32,8 +32,7 @@ Les relations entre les tables sont assurées par des clés primaires et étrang
 - PHP
 - MySQL
 - MySQLi
-- UML => https://drive.google.com/file/d/175wwuqNiFYrqTGLek4GVV12-6oL1OJBS/view?usp=sharing 
-/ ERD => https://drive.google.com/file/d/1iOGug8pJGFtLTxNbsu2QTA8WWMFibsbK/view?usp=sharing
+- UML / ERD
 - Git & GitHub
 
 ## Sécurité

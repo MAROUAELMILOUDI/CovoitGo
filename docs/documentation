@@ -1,0 +1,102 @@
+# Documentation – Projet CovoitGo
+## Sprint IV
+
+### 1. Use Case Diagram
+
+Le diagramme de cas d'utilisation permet de montrer les utilisateurs de l'application et les actions qu'ils peuvent effectuer.
+
+Dans CovoitGo, on trouve :
+- Visiteur : créer un compte et consulter les trajets.
+- Conducteur : publier et gérer ses trajets.
+- Passager : rechercher et réserver un trajet.
+- Utilisateur : se connecter et se déconnecter.
+
+### 2. ERD (Diagramme de base de données)
+
+L'ERD permet de représenter les tables de la base de données et leurs relations.
+
+Notre base de données contient quatre tables :
+
+- `users` : les informations des utilisateurs.
+- `trips` : les informations des trajets.
+- `reservations` : les réservations.
+- `reviews` : les avis et les notes.
+
+Chaque table possède une clé primaire (PK). Les clés étrangères (FK) permettent de relier les tables entre elles.
+
+### 3. Les jointures SQL
+
+Les jointures permettent de récupérer des informations depuis plusieurs tables.
+
+- **INNER JOIN :** affiche les données qui existent dans les deux tables.
+- **LEFT JOIN :** affiche toutes les données de la première table, même sans correspondance dans la deuxième table.
+
+### 4. La normalisation
+
+La normalisation permet d'organiser les données pour éviter les répétitions.
+
+- **1NF :** chaque colonne contient une seule valeur.
+- **2NF :** les données dépendent de toute la clé primaire.
+- **3NF :** les données dépendent uniquement de la clé primaire.
+
+Dans CovoitGo, nous avons utilisé quatre tables pour organiser les informations.
+
+### 5. Connexion à la base de données avec MySQLi
+
+MySQLi est une méthode qui permet à PHP de communiquer avec MySQL.
+
+Dans notre projet, nous avons utilisé MySQLi pour :
+- Connecter PHP à la base de données.
+- Ajouter des données.
+- Modifier des données.
+- Supprimer des données.
+- Afficher des données.
+
+### 6. Les formulaires PHP
+
+Les formulaires permettent aux utilisateurs d'envoyer des informations à l'application.
+
+PHP utilise deux méthodes principales :
+
+- **GET :** envoie les données dans l'URL.
+- **POST :** envoie les données sans les afficher dans l'URL.
+
+Dans CovoitGo, POST peut être utilisé pour l'inscription et la connexion, et GET pour rechercher des trajets.
+
+### 7. Les sessions PHP
+
+Les sessions permettent de garder les informations d'un utilisateur pendant sa navigation.
+
+Dans CovoitGo, elles permettent de savoir si un utilisateur est connecté.
+
+Exemple :
+
+```php
+session_start();
+$_SESSION['user_id'] = $user['id'];
+```
+
+### 8. Les injections SQL
+
+Une injection SQL est une attaque qui peut permettre à une personne de modifier ou de consulter des données sans autorisation.
+
+Pour éviter ce problème, nous utilisons les requêtes préparées avec MySQLi.
+
+Elles permettent de séparer les données de la requête SQL.
+
+### 9. La sécurité des mots de passe
+
+Pour protéger les mots de passe, PHP propose deux fonctions :
+
+- `password_hash()` : pour sécuriser un mot de passe avant de l'enregistrer.
+- `password_verify()` : pour vérifier le mot de passe lors de la connexion.
+
+Nous utilisons également `htmlspecialchars()` pour sécuriser l'affichage des données.
+
+### 10. Conclusion
+
+Ce projet m'a permis de découvrir et de pratiquer plusieurs notions du développement Back-End avec PHP et MySQL.
+
+J'ai appris à créer une base de données, utiliser les requêtes SQL, gérer les formulaires, les sessions et l'authentification.
+
+J'ai également essayé de respecter les bonnes pratiques de développement et de sécurité.
