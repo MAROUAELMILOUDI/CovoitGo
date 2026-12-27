@@ -1,15 +1,34 @@
 <?php
 session_start();
-require_once 'config.php';
-if(isset($_POST['inscrire'])){
-    $name = $_POST['nom'];
-    $email = $_POST['email'];
-    $tel = $_POST['telephone'];
+require_once __DIR__ . '/../config/config.php';
+$message = '';
+
+if (isset($_POST['inscrire'])) {
+    $nom = trim($_POST['nom']);
+    $email = trim($_POST['email']);
+    $tel = trim($_POST['telephone']);
     $pw = $_POST['password'];
     $role = $_POST['role'];
-    $user = $conn->query("INSERT INTO users(name, email, phone, password) VALUES ('$name', '$email', '$tel', '$pw')");
-    header('Location: index.php');
-    exit;
+
+    if ($nom === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $tel === ''
+        || strlen($pw) < 8 || !in_array($role, ['conducteur', 'passager'])) {
+        $message = "Données invalides";
+    } else {
+        $stmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+
+        if ($stmt->get_result()->fetch_assoc()) {
+            $message = "Cet email existe déjà";
+        } else {
+            $hash = password_hash($pw, PASSWORD_DEFAULT);
+            $stmt = $conn->prepare("INSERT INTO users(name, email, phone, password, role) VALUES (?, ?, ?, ?, ?)");
+            $stmt->bind_param("sssss", $nom, $email, $tel, $hash, $role);
+            $stmt->execute();
+            header('Location: connexion.php');
+            exit;
+        }
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -38,7 +57,7 @@ a { color: #e83e8c; }
 
 <div class="card">
     <h1>🌸 Inscription</h1>
-
+    <p><?= $message ?></p>
     <form method="POST">
         <label>Nom complet
             <input type="text" name="nom" required>
@@ -67,7 +86,7 @@ a { color: #e83e8c; }
         <button type="submit" name="inscrire">S'inscrire</button>
     </form>
 
-    <p>Déjà un compte ? <a href="index.php">Se connecter</a></p>
+    <p>Déjà un compte ? <a href="connexion.php">Se connecter</a></p>
 </div>
 
 </body>

@@ -1,3 +1,11 @@
+<?php
+session_start();
+require_once __DIR__ . '/../config/config.php';
+if (!isset($_SESSION['users_id'])) {
+    header('Location: connexion.php');
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -22,16 +30,13 @@ h2 { margin-bottom: 18px; }
 <header>
     <h1>🌸 CovoitGo</h1>
     <nav>
-        <a href="#">Trajets</a>
-        <a href="#">Mes réservations</a>
-        <a href="connexion.html">Déconnexion</a>
+        <a href="reservations.php">Mes réservations</a>
+        <a href="connexion.php">Déconnexion</a>
     </nav>
 </header>
 
 <main>
     <?php
-    session_start();
-    require_once 'config.php';
     $id = $_SESSION['users_id'];
     $name = $conn->query("SELECT name FROM users WHERE id = $id")->fetch_column();
     echo "<div class='card'>
@@ -39,17 +44,17 @@ h2 { margin-bottom: 18px; }
             <p>Vous êtes connectée en tant que passagère</p>
         </div>";
     ?>
+
     <h2>🚗 Trajets disponibles</h2>
     <?php
-    require_once 'config.php';
-    $trips = $conn->query("SELECT * FROM trips");
+    $trips = $conn->query("SELECT * FROM trips WHERE available_seats > 0 AND date >= CURDATE()");
 
     foreach ($trips as $t) {
         echo "<div class='card'>
             <h3>{$t['departure_city']} → {$t['arrival_city']}</h3>
             <p>📅 {$t['date']} | 🕒 {$t['time']}</p>
             <p>💰 {$t['price']} DH | 💺 {$t['available_seats']} places left</p>
-            <a class='btn' href='#'>Réserver</a>
+            <a class='btn' href='reserver.php?id={$t['id']}'>Réserver</a>
         </div>";
     }
     ?>
